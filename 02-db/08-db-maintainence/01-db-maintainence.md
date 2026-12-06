@@ -170,10 +170,57 @@ DEFAULT GETDATE()
 ALTER TABLE *table_name*
 DROP CONSTRAINT *constraint_name*
 COLUMN *column_name*
+
+-- example
+ALTER TABLE TestTable
+DROP CONSTRAINT DF_TestTable_ DateA_ 08EA5793,
+COLUMN DateAquired;
 ```
 
-- examples
+> the drop constraint part could be removed if the columns has no constraints, and if it has, check that DBMS drops them automatically, or not
+
+### Indices Maintainence
+
+#### Creating Indices
+
+- basic syntax
 
 ```sql
--- TODO
+-- TODO, see postgresql syntax
 ```
+
+> in any write operation (insert/update/delete), the DBMS has to update the corresponding indexes
+
+#### Reorganizing Data and Indices
+
+- as you insert, update, or delete data. your indices have to re-organized, and that may cause fragmentation which can cause performance degredation
+
+- so, as your tables get larger, you need to re-organize them
+
+- this may happen through:
+  - rebuilding them (drop & create)
+
+```sql
+DROP INDEX TestTable.IX_PrimaryKey_TableKey
+
+CREATE UNIQUE CLUSTERED INDEX IX_PrimaryKey_TableKey
+ON TestTable (TableKey)
+
+
+-- or in one statement
+-- the index name must the same & index must not be corrupted
+CREATE UNIQUE CLUSTERED INDEX IX_PrimaryKey_TableKey
+ON TestTable (TableKey)
+WITH DROP_EXISTING
+```
+
+> one important thing to know is while creating an index on a table, this **table is locked**
+
+- it is sometimes more efficient to first drop the index, insert the data and then recreate the index on the table
+
+- The reason behind this is that every time you insert a row of data, the appropriate index key is inserted into the index.
+
+- Dropping the index first allows for faster loading of the table; creating the index after the load completes then ensures that your index is not fragmented
+
+- You should also reorganize your non-clustered indexes after reorganizing a clustered index, so that
+the non-clustered indexes can pick up the new clustering keys created by the clustered index.
