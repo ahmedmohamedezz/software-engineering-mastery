@@ -224,3 +224,7 @@ WITH DROP_EXISTING
 
 - You should also reorganize your non-clustered indexes after reorganizing a clustered index, so that
 the non-clustered indexes can pick up the new clustering keys created by the clustered index.
+
+## Readings
+
+- index scan vs. index seek
