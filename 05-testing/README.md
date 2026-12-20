@@ -42,4 +42,4 @@
 ### Spring Boot Test
 
 - `@SpringBootTest` : boots the full application context
-- `@SpringBootTest` : boots the full application context
+- `@DataJpaTest` : TODO
