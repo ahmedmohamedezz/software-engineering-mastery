@@ -46,10 +46,37 @@
 6. Bridge
 
     - bridges are used to contain packets within networks.
-    - a bridge knows in which part reside each host. it sets between 2 sets of hosts preventing packets from one side
+    - a bridge knows in which part reside each host. it sets between 2 sets of hosts preventing packets from one side to go on the other side **if both hosts reside in the same side** (it only pass the packets on the other side it there is a host on that side that needs the packet)
+
+7. Switch
+
+    - switch is a compination of hubs & bridges, all devices **within a network** can be connected to it, and it knows which device/host uses which port
+    - packets are sent from src -> dest, without anyone else getting them
+    - switch facilitates communication within a network
+    - use MAC addresses to identify hosts
+
+8. Router
+
+    - router facilitates communication between networks
+    - since routers set at the edge of networks, they can apply security rules, filtering, re-directions
+    - routers knows which networks they're attached to (routes). stored in the **routing table**
+    - for each network a router is attached to, there is an **IP address** that represents this network **gateway**
+    - **all** devices within a network that uses IPv4 use the same IP to talk to other networks
+
+- `routing`: process of moving packets **across** networks (done by routers)
+
+- `switching`: process of moving packets **within** networks (done by switches)
 
 ---
 
 ## Readings
 
 - IPs hierarchy and subnetting
+- Other network devices that perform routing, switching, or both
+  - access points
+  - firewalls
+  - load balancers
+  - virtual switches
+  - layer 3 switches
+  - proxies
+  - virtual switches/routers
